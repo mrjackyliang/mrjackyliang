@@ -9,6 +9,10 @@ Keep the top-level sections below in this order. If important vision material do
 canonical section, add a descriptive third-level heading under "Additional Vision Notes" rather
 than creating another second-level section. Do not hard-code tool, dependency, platform, or
 release versions; point to their authoritative manifests or configuration when relevant.
+
+Follow the "Vision and Project Rules" section of conventions/nova.md: write no counts, leave
+history and shipped roadmap items to git and the changelog, and keep this guide comment under any
+section that has no content yet instead of writing filler.
 -->
 
 ## Purpose
@@ -19,40 +23,46 @@ release versions; point to their authoritative manifests or configuration when r
 
 ### Problem Statement
 
-<!-- What precise problem does this project address? Describe the gap without prescribing the implementation. -->
+Small personal utilities, AppleScripts, games, code snippets, and calculator programs rarely warrant separate repositories, yet hosting them as loose files in a GitHub profile repository makes them hard to browse, version, and download cleanly. Visitors need a readable catalog where each script's history, notes, and downloadable files are easy to inspect without digging through raw git trees.
 
 ### Target Audience
 
-<!--
-Who should benefit from this project, and who is intentionally outside its audience?
-
-- **Audience** — Why this group needs the project.
-- **Non-audience** — Why another solution would serve this group better.
--->
+- **Visitors to Jacky Liang's GitHub profile** — Developers and users discovering the profile README and looking for personal utilities, scripts, snippets, or calculator programs.
+- **Users downloading specific script versions** — People who need either the latest release of a script or a pinned older version as individual files or a ready-to-extract ZIP archive.
+- **Jacky Liang** — The maintainer publishing new script versions and keeping profile links, legal pages, and downloads organized in one place.
 
 ### Value Proposition
 
-<!-- What outcome does the project provide, and why is that outcome meaningfully better than the available alternatives? -->
+`mrjackyliang/mrjackyliang` pairs Jacky Liang's GitHub profile README with a static Astro website on GitHub Pages that serves a versioned script library. Every script carries structured metadata, version history with release notes, raw per-file downloads, deterministic ZIP archives, and a `latest` alias that updates automatically on build.
 
 ## Product Direction
 
 ### Principles
 
-<!-- List the durable product beliefs and trade-offs that should guide future decisions. -->
+- **Static and self-contained** — The site compiles to static files on GitHub Pages with no backend server or runtime database.
+- **Immutable versioned downloads** — Past script versions stay intact alongside newer releases so existing download links keep working.
+- **Single source of identity** — Site metadata, profile copy, and links flow from `nova.config.json` rather than duplicated hand-edited strings.
 
 ### Scope
 
-<!-- Define the capabilities and responsibilities that belong to this project. Describe durable boundaries rather than a release-specific checklist. -->
+- GitHub profile README generated from `nova.config.json`.
+- Static personal site hosting the categorized script catalog, per-script detail pages, versioned raw file and ZIP downloads, `latest` download aliases, and legal pages (privacy policy and terms of use).
+- Local tooling for copying a script's latest version folder into a new versioned snapshot.
 
 ### Explicit Non-Goals
 
-<!-- List responsibilities the project intentionally does not accept, with a short rationale for each. -->
+- **Package registry publishing** — Scripts are distributed as direct file and ZIP downloads on GitHub Pages, not as npm packages.
+- **Dynamic server features** — No user accounts, comments, analytics dashboards, or server-side APIs.
+- **General blog or portfolio CMS** — Long-form portfolio and company content live in separate repositories.
 
 ## Product Design
 
 ### Core Capabilities
 
-<!-- Describe the major user-facing capabilities and how they work together. -->
+- **Categorized script catalog** — Groups scripts by the categories defined in `apps/website/scripts/categories.json` (`applescript`, `games`, `scripts`, `snippets`, `ti-84`).
+- **Versioned file and archive downloads** — Generates static routes for every file and a deterministic ZIP archive for each recorded version, plus a `latest` alias pointing to the highest semantic version.
+- **Theme preference** — Supports cycling through `system`, `light`, and `dark` themes while defaulting to the visitor's operating system preference.
+- **Metadata and crawlability** — Generates `sitemap-index.xml`, `robots.txt`, and `site.webmanifest` aligned with the configured base path.
 
 ### User Experience
 
@@ -60,7 +70,12 @@ Who should benefit from this project, and who is intentionally outside its audie
 
 ### Domain Model
 
-<!-- Define the durable entities, relationships, states, or concepts that shape the product. Use a diagram or table when it improves clarity. -->
+| Concept        | Description                                                                                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Category       | A top-level grouping defined in `apps/website/scripts/categories.json` with `id`, `title`, `description`, and display `order`.                          |
+| Script         | A folder under `apps/website/scripts/<category>/<slug>/` containing a `script.json` manifest and one folder per semantic version.                       |
+| Script Version | A `major.minor.patch` directory holding the full snapshot of that release's files, paired with a `version`, `date`, and `notes` entry in `script.json`. |
+| Latest Alias   | A build-time route target (`latest`) that resolves to the highest semantic version in a script's `versions` list.                                       |
 
 ## Positioning
 
@@ -70,7 +85,11 @@ Who should benefit from this project, and who is intentionally outside its audie
 
 ### Differentiators
 
-<!-- Explain the durable qualities that distinguish this project without dismissing reasonable alternatives. -->
+| This project                                                                  | Alternatives                                                     |
+|-------------------------------------------------------------------------------|------------------------------------------------------------------|
+| Versioned per-file and deterministic ZIP downloads with a `latest` alias      | Raw GitHub blob URLs that shift with branch edits                |
+| Profile README and personal download site managed from one `nova.config.json` | Separate profile README and manually maintained download pages   |
+| Schema-validated script manifests checked at build time                       | Unchecked directory listings where broken metadata slips through |
 
 ## Risks and Future
 
@@ -94,19 +113,18 @@ Who should benefit from this project, and who is intentionally outside its audie
 
 ### Tagline
 
-<!-- One sentence that captures the project's purpose without unsupported claims. -->
+Jacky Liang's personal site with versioned script downloads.
 
 ### Elevator Pitch
 
-<!-- A short paragraph explaining what the project does, who it serves, and why it matters. -->
+The personal site of Jacky Liang, a self-taught web developer from New York. Browse AppleScript utilities, games, scripts, snippets, and TI-84 programs, and download any version of each one as individual files or a ZIP archive.
 
 ### Key Features
 
-<!--
-List the headline capabilities a prospective user should understand first.
-
-- **Feature** — What it does and why it matters.
--->
+- **Versioned script library** — Every script preserves its full version history with release dates and notes.
+- **Individual file and ZIP downloads** — Download a single file or a complete archive for any version, or use the `latest` path to grab the newest release.
+- **Static GitHub Pages hosting** — Fast, zero-backend static site generated with Astro.
+- **GitHub profile integration** — Shares identity, badges, and category links with the `mrjackyliang` GitHub profile README.
 
 ### Voice
 
@@ -114,13 +132,12 @@ List the headline capabilities a prospective user should understand first.
 
 ## Glossary
 
-<!--
-Define domain-specific terminology that contributors and agents must use consistently.
-
-| Term | Definition                                    |
-|------|-----------------------------------------------|
-| Term | What it means in the context of this project. |
--->
+| Term             | Definition                                                                                                                                    |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| Script store     | The `apps/website/scripts/` directory holding `categories.json` and every `<category>/<slug>/` script folder.                                 |
+| Script manifest  | The `script.json` file inside each script folder declaring its title, category, description, language, and version history.                   |
+| Version snapshot | A `<major>.<minor>.<patch>/` folder containing the complete file tree for that script release.                                                |
+| Latest alias     | The `/scripts/<category>/<slug>/latest.zip` and `/scripts/<category>/<slug>/latest/<file>` routes resolved from the highest semantic version. |
 
 ## Additional Vision Notes
 

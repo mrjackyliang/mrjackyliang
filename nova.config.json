@@ -518,10 +518,7 @@
       "bundles": [
         "nova"
       ],
-      "patterns": [
-        ".turbo/",
-        "graphify-out/"
-      ]
+      "patterns": []
     }
   },
   "attributeFiles": {
@@ -538,6 +535,19 @@
     "codex"
   ],
   "recipes": {
+    "docker": {
+      "sync-image": {
+        "enabled": true
+      }
+    },
+    "docker-hub": {
+      "sync-identity": {
+        "enabled": true
+      },
+      "sync-policies": {
+        "enabled": true
+      }
+    },
     "github": {
       "sync-actions": {
         "enabled": true
@@ -558,6 +568,11 @@
         "enabled": true
       },
       "sync-security": {
+        "enabled": true
+      }
+    },
+    "github-action": {
+      "sync-identity": {
         "enabled": true
       }
     },
@@ -584,10 +599,18 @@
             "thumbnailDatabase": true
           }
         }
+      },
+      "sync-versions": {
+        "enabled": true
       }
     },
     "nova-config": {
       "normalize-order": {
+        "enabled": true
+      }
+    },
+    "pfsense": {
+      "sync-identity": {
         "enabled": true
       }
     },
@@ -610,6 +633,11 @@
     },
     "tsconfig": {
       "sync-references": {
+        "enabled": true
+      }
+    },
+    "xcodegen": {
+      "exclude-agent-folders": {
         "enabled": true
       }
     },
@@ -715,8 +743,14 @@
     }
   },
   "settings": {
+    "changelog": {
+      "workspaceOrder": [
+        "mrjackyliang-app-website",
+        "mrjackyliang-project"
+      ]
+    },
     "coverage": {
-      "minimum": 65
+      "minimum": 75
     },
     "lockStepVersioning": true,
     "runWorkspaces": {
