@@ -1,5 +1,11 @@
 # mrjackyliang-app-website
 
+## 1.0.3 - 2026-12-12
+
+### UPDATED
+- Nova 0.62.1, splitting GitHub Pages publish jobs, raising publish workflow timeouts to 60 minutes, and refreshing documentation conventions.
+- Dependency pin for astro (7.5.1) to address security advisories.
+
 ## 1.0.2 - 2026-12-09
 
 ### UPDATED
