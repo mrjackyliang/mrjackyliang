@@ -1,9 +1,9 @@
 Terms of Use
 ============
 
-_Effective November 20, 2026_
+_Effective December 15, 2026_
 
-These terms apply to the open-source projects that Jacky Liang ("I", "me", "my") publishes under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, including their software, documentation sites, and issue trackers. By using them, you agree to these terms.
+These terms apply to the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, including their software, documentation sites, and issue trackers. By using them, you agree to these terms.
 
 ## License
 
@@ -15,7 +15,7 @@ The projects are provided "as is" and "as available", without warranty of any ki
 
 ## Limitation of Liability
 
-To the fullest extent permitted by law, I am not liable for any damages of any kind arising from or related to your use of, or inability to use, any project. This includes direct, indirect, incidental, special, consequential, and punitive damages, as well as loss of data, revenue, profits, security, or service, even if I have been told such damages are possible.
+To the fullest extent permitted by applicable law, I am not liable for any damages of any kind arising from or related to your use of, or inability to use, any project. This includes direct, indirect, incidental, special, consequential, and punitive damages, as well as loss of data, revenue, profits, security, or service, even if I have been told such damages are possible. Nothing in these terms limits or excludes liability that cannot lawfully be limited or excluded under applicable law, such as liability for gross negligence, willful misconduct, or fraud.
 
 ## Your Responsibility
 
@@ -32,6 +32,14 @@ Any support I give is voluntary and on a best-effort basis. Some projects only a
 ## Trademarks
 
 Product and company names mentioned in the projects and their documentation belong to their owners. The projects are independent and are not affiliated with, endorsed by, or sponsored by those owners unless stated otherwise.
+
+## Governing Law and Venue
+
+These terms and any dispute arising out of or relating to them or the projects are governed by the laws of the State of New York, without regard to its conflict-of-law rules. Any legal action or proceeding arising out of or relating to these terms or the projects must be brought exclusively in the state courts located in Nassau County, New York, or in the United States District Court for the Eastern District of New York, and you consent to the personal jurisdiction and venue of those courts.
+
+## Severability
+
+If any part of these terms is held to be invalid or unenforceable, that part will be enforced to the maximum extent permitted by law, and the remaining parts will stay in full effect.
 
 ## Changes to These Terms
 

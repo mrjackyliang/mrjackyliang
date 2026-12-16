@@ -11,6 +11,7 @@ import {
 import { Github } from 'simple-icons-astro';
 
 import messages from '../i18n/en.json';
+import { Runner as Consent } from '../lib/consent.js';
 import { Runner as Site } from '../lib/site.js';
 import '../styles/global.css';
 
@@ -92,6 +93,7 @@ const themeSystemLabel = `${messages.theme.label}: ${messages.theme.system}`;
         // Blocked storage leaves the site on the system theme.
       }
     </script>
+    <script is:inline src={Consent.bannerScriptUrl()} data-banner-id={Consent['bannerId']} referrerpolicy="no-referrer" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">{messages.accessibility.skipContent}</a>
@@ -166,14 +168,104 @@ const themeSystemLabel = `${messages.theme.label}: ${messages.theme.system}`;
           <ul class="site-footer-links">
             <li><a href={Site.withBase('/terms/')}>{messages.navigation.terms}</a></li>
             <li><a href={Site.withBase('/privacy/')}>{messages.navigation.privacy}</a></li>
+            <li><button class="site-footer-button" type="button" data-privacy-choices>{messages.navigation.privacyChoices}</button></li>
             <li><a href={githubUrl} rel="me">{messages.navigation.github}</a></li>
           </ul>
+          <p class="site-footer-notice" role="status" data-privacy-choices-status data-message={messages.navigation.privacyChoicesUnavailable}></p>
         </nav>
       </div>
     </footer>
 
     <script>
+      import { Runner as Consent } from '../lib/consent.js';
       import { Runner as Theme } from '../lib/theme.js';
+
+      import type { Layouts_Layout_Browser } from '../types/layouts/layout.d.ts';
+
+      /**
+       * Layout - Consent - Browser.
+       *
+       * The page window, typed as the consent helpers expect it. Trackers
+       * are added to its head only after CookieGate allows them.
+       *
+       * @since 1.1.0
+       */
+      const browser: Layouts_Layout_Browser = window;
+
+      /**
+       * Layout - Consent - Connect Banner.
+       *
+       * Hands the trackers to CookieGate and matches the banner to the site
+       * theme. Nothing loads when the deferred banner script never arrives.
+       *
+       * @returns {boolean}
+       *
+       * @since 1.1.0
+       */
+      const connectBanner = () => {
+        if (Consent.connect(browser) === false) {
+          return false;
+        }
+
+        Consent.syncTheme(browser, Theme.parseChoice(document.documentElement.getAttribute('data-theme')));
+
+        return true;
+      };
+
+      /**
+       * Layout - Consent - Banner Script.
+       *
+       * The deferred CookieGate script tag in the head. When it has not run
+       * yet, the trackers are handed over as soon as it finishes loading.
+       *
+       * @since 1.1.0
+       */
+      const bannerScript = document.querySelector(`script[data-banner-id="${Consent['bannerId']}"]`);
+
+      if (connectBanner() === false && bannerScript !== null) {
+        bannerScript.addEventListener('load', () => {
+          connectBanner();
+
+          return;
+        }, { once: true });
+      }
+
+      /**
+       * Layout - Consent - Privacy Choices.
+       *
+       * The footer button that reopens the banner's privacy choices.
+       * It stays available so visitors can retry while the banner loads.
+       *
+       * @since 1.1.0
+       */
+      const privacyChoices = document.querySelector('[data-privacy-choices]');
+
+      /**
+       * Layout - Consent - Privacy Choices Status.
+       *
+       * The footer status line that announces when the privacy choices
+       * cannot open yet. It stays empty after a successful open.
+       *
+       * @since 1.1.0
+       */
+      const privacyChoicesStatus = document.querySelector('[data-privacy-choices-status]');
+
+      if (privacyChoices instanceof HTMLButtonElement && privacyChoicesStatus instanceof HTMLElement) {
+        privacyChoices.addEventListener('click', () => {
+          const message = (Consent.openPreferences(browser) === true) ? '' : (privacyChoicesStatus.dataset['message'] ?? '');
+
+          // Clearing first makes a repeated failure count as a change, so it is announced again.
+          privacyChoicesStatus.textContent = '';
+
+          window.requestAnimationFrame(() => {
+            privacyChoicesStatus.textContent = message;
+
+            return;
+          });
+
+          return;
+        });
+      }
 
       /**
        * Layout - Theme Toggle.
@@ -234,6 +326,8 @@ const themeSystemLabel = `${messages.theme.label}: ${messages.theme.system}`;
 
           toggle.setAttribute('aria-label', label);
           toggle.setAttribute('title', label);
+
+          Consent.syncTheme(browser, choice);
 
           return;
         };

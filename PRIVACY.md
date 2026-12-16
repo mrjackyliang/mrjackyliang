@@ -1,9 +1,9 @@
 Privacy Policy
 ==============
 
-_Effective November 20, 2026_
+_Effective December 15, 2026_
 
-This policy covers the open-source projects that Jacky Liang ("I", "me", "my") publishes under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, and their issue trackers. It explains what information is involved when you use them and who handles it.
+This policy covers the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, and their issue trackers. It explains what information is involved when you use them and who handles it.
 
 ## The Software
 
@@ -17,7 +17,16 @@ Some projects connect to third-party services that you choose to use with them, 
 
 The documentation sites are hosted on GitHub Pages. GitHub may record technical details of each visit, such as your IP address, under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-The documentation sites use Google Tag Manager, Google Analytics, and Microsoft Clarity to understand how the pages are visited, such as which pages are read, roughly where visitors come from, and how visitors scroll and click, including heatmaps and session recordings. This information is used only to improve the documentation. Google handles it under the [Google Privacy Policy](https://policies.google.com/privacy) and Microsoft under the [Microsoft Privacy Statement](https://www.microsoft.com/privacy/privacystatement). You can block it with your browser's privacy settings or a content blocker without losing access to the documentation.
+The documentation sites, including the main scripts site (`mrjackyliang.github.io/mrjackyliang/`), use Google Analytics and Microsoft Clarity to understand how the pages are visited, such as which pages are read, roughly where visitors come from, and how visitors scroll and click, including heatmaps and session recordings. This information is used only to improve the documentation. Google handles it under the [Google Privacy Policy](https://policies.google.com/privacy) and Microsoft under the [Microsoft Privacy Statement](https://www.microsoft.com/privacy/privacystatement).
+
+## Cookie Choices
+
+When you first visit a documentation site, a cookie window asks about Google Analytics and Microsoft Clarity. It shows the approximate location (country, and region where known) detected from your connection, so you can see which rules apply; if you use a VPN, that is the VPN's location. The cookie window runs on Cloudflare.
+
+- If you visit from the European Union (including its outermost regions), Iceland, Liechtenstein, Norway, the United Kingdom (including Guernsey, Jersey, the Isle of Man, and Gibraltar), Switzerland, Quebec, California, or Pennsylvania, both start off and do not load until you allow them. Visitors from the European Union, Iceland, Liechtenstein, Norway, and the United Kingdom also see a Reject all button.
+- Everywhere else, including when your location cannot be determined, both start on from the first page you view, and you can turn them off at any time with Customize.
+
+Your choice is stored in your browser for 180 days, and you can change it at any time with Your Privacy Choices at the bottom of every page. Each time a choice is saved, a record of it is kept for up to 3 years to show which choices were made: the choices, when and how they were made, and the country or region it came from, but not your IP address. Browser Global Privacy Control signals are not applied automatically; use the cookie window to turn tracking off.
 
 ## Issues, Discussions, and Pull Requests
 

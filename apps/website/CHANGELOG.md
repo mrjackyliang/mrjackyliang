@@ -1,5 +1,14 @@
 # mrjackyliang-app-website
 
+## 1.1.0 - 2026-12-16
+
+### UPDATED
+- Terms of use, adding governing law, venue, and severability sections and clarifying the limitation of liability.
+- Nova 0.65.0, which refreshes the Docker health check conventions.
+
+### ADDED
+- CookieGate privacy banner and a "Your Privacy Choices" footer button, with Google Analytics and Microsoft Clarity loading only after the banner allows them
+
 ## 1.0.3 - 2026-12-12
 
 ### UPDATED

@@ -57,7 +57,7 @@ mrjackyliang/
 
 - `scripts/` holds `categories.json` and one `<category>/<slug>/` directory per script, each containing `script.json` and versioned `<major>.<minor>.<patch>/` snapshot folders.
 - `src/content.config.ts` defines the Zod-validated `categories` and `scripts` Astro content collections.
-- `src/lib/` holds pure helper runners (`scripts.ts` for version sorting, file listing, and deterministic ZIP creation; `routes.ts` for static download route expansion; `site.ts` for `NovaIdentity`, base-path URLs, `robots.txt`, and `site.webmanifest`; `theme.ts` for color-theme selection; `regex.ts` for shared validation patterns).
+- `src/lib/` holds pure helper runners (`scripts.ts` for version sorting, file listing, and deterministic ZIP creation; `routes.ts` for static download route expansion; `site.ts` for `NovaIdentity`, base-path URLs, `robots.txt`, and `site.webmanifest`; `theme.ts` for color-theme selection; `consent.ts` for the CookieGate banner, consent-gated Google Analytics and Microsoft Clarity, and the footer privacy choices; `regex.ts` for shared validation patterns).
 - `src/pages/` holds Astro pages (`index.astro`, `404.astro`, `privacy.astro`, `terms.astro`, `scripts/index.astro`, `scripts/[category]/[slug]/index.astro`) and static endpoint routes (`robots.txt.ts`, `site.webmanifest.ts`, `scripts/[category]/[slug]/[version].zip.ts`, `scripts/[category]/[slug]/[version]/[...file].ts`).
 - `src/layouts/`, `src/styles/`, `src/data/`, and `src/i18n/` hold shared layout, global styling, badge data, and English copy strings.
 - `src/types/` mirrors `src/` and `tests/` with module type declarations.
@@ -168,19 +168,22 @@ apps/website/scripts/
 1. **Identity** — `apps/website/astro.config.mjs` and `src/lib/site.ts` read `nova.config.json` via `NovaIdentity` for site title, description, copyright, origin, and base path.
 2. **Script catalog** — `src/content.config.ts` loads `categories.json` and `*/*/script.json` with Zod validation at build time.
 3. **Download generation** — `src/lib/routes.ts` expands every script version plus a `latest` alias pointing to the highest semantic version; `src/lib/scripts.ts` reads raw bytes and builds ZIP archives using Node's built-in `zlib` (`deflateRawSync`, `crc32`).
-4. **Static output** — `astro build` writes HTML pages, raw script files, `.zip` archives, `sitemap-index.xml`, `robots.txt`, and `site.webmanifest` to `apps/website/build/`.
+4. **Consent and analytics** — `src/layouts/layout.astro` loads the personal CookieGate banner script (`Runner['endpoint']` and `Runner['bannerId']` in `src/lib/consent.ts`); `consent.ts` registers Google Analytics and Microsoft Clarity through `window.CookieGate.onConsent`, so each tracker loads only after the banner allows its tag and is stopped, with its cookies expired, when the visitor turns it off. The banner's server config decides regional rules; the site has none.
+5. **Static output** — `astro build` writes HTML pages, raw script files, `.zip` archives, `sitemap-index.xml`, `robots.txt`, and `site.webmanifest` to `apps/website/build/`.
 
 ### Error Strategy
 
 - Invalid `categories.json` or `script.json` manifests (bad version strings, bad dates, empty notes) fail the Astro build via Zod schema validation in `src/content.config.ts`.
 - `tools/new-version.mjs` validates arguments, existing `script.json`, and monotonic version ordering, writing diagnostics to `stderr` and setting `process.exitCode = 1` on error.
 - Client-side theme storage parsing (`src/lib/theme.ts`) falls back to `'system'` for missing, blocked, or unrecognized values.
+- When the CookieGate banner script fails to load, no tracker loads, and the footer "Your Privacy Choices" button shows a retry message in its `role="status"` line.
 
 ## Project Guardrails
 
 ### Security, Privacy, and Secrets
 
 - The site is fully static with no authentication, user accounts, or runtime secrets.
+- Third-party scripts are limited to the CookieGate banner (loaded with `referrerpolicy="no-referrer"`) and the trackers it allows; never add a tracker to page markup outside `src/lib/consent.ts`.
 - `robots.txt` excludes no public content; `/404/` is filtered out of the generated sitemap in `astro.config.mjs`.
 
 ### Platform and Domain Rules
@@ -196,7 +199,7 @@ apps/website/scripts/
 
 ### Test Strategy
 
-- **Website (`apps/website/tests/`)** — Vitest unit tests covering `src/lib/scripts.ts`, `src/lib/site.ts`, and `src/lib/theme.ts`, enforced against `settings.coverage.minimum` in `nova.config.json`.
+- **Website (`apps/website/tests/`)** — Vitest unit tests covering `src/lib/consent.ts`, `src/lib/scripts.ts`, `src/lib/site.ts`, and `src/lib/theme.ts`, enforced against `settings.coverage.minimum` in `nova.config.json`.
 - **Root (`tests/`)** — Project-contract tests for root manifests and dotenv configuration.
 
 ### Required Verification

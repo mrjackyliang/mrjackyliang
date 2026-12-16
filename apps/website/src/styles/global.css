@@ -497,6 +497,38 @@ code {
   color: var(--color-green);
 }
 
+.site-footer-button {
+  padding: 0;
+
+  color: var(--color-dim);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+
+  background: transparent;
+  border: 0;
+
+  cursor: pointer;
+}
+
+.site-footer-button:hover {
+  color: var(--color-green);
+  text-decoration-color: currentColor;
+}
+
+/* Beats the footer's paragraph reset, which removes every margin. */
+.site-footer .site-footer-notice {
+  margin-top: 0.5rem;
+
+  color: var(--color-amber);
+}
+
+/* The empty status line stays in the accessibility tree so screen readers announce it once filled. */
+.site-footer .site-footer-notice:empty {
+  margin-top: 0;
+}
+
 /**
  * ============================
  * Home Hero

@@ -16,6 +16,8 @@
     "scripts": "Scripts",
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
+    "privacyChoices": "Your Privacy Choices",
+    "privacyChoicesUnavailable": "Privacy choices are unavailable. Try again later.",
     "github": "GitHub"
   },
   "theme": {
