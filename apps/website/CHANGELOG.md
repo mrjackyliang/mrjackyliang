@@ -1,5 +1,10 @@
 # mrjackyliang-app-website
 
+## 1.1.3 - 2026-12-17
+
+### UPDATED
+- Nova 0.66.0.
+
 ## 1.1.2 - 2026-12-17
 
 ### UPDATED
