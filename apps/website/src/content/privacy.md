@@ -1,9 +1,9 @@
 Privacy Policy
 ==============
 
-_Effective December 15, 2026_
+_Effective December 16, 2026_
 
-This policy covers the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, and their issue trackers. It explains what information is involved when you use them and who handles it.
+This policy covers the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, my short links at `liang.casa`, and their issue trackers. It explains what information is involved when you use them and who handles it.
 
 ## The Software
 
@@ -27,6 +27,15 @@ When you first visit a documentation site, a cookie window asks about Google Ana
 - Everywhere else, including when your location cannot be determined, both start on from the first page you view, and you can turn them off at any time with Customize.
 
 Your choice is stored in your browser for 180 days, and you can change it at any time with Your Privacy Choices at the bottom of every page. Each time a choice is saved, a record of it is kept for up to 3 years to show which choices were made: the choices, when and how they were made, and the country or region it came from, but not your IP address. Browser Global Privacy Control signals are not applied automatically; use the cookie window to turn tracking off.
+
+## Short Links
+
+I run short links at `liang.casa` (for example, `liang.casa/paypal`) that send you on to another site. When you open one:
+
+- Google Analytics receives a count of the click: which short link was opened and where it leads. It does not receive your IP address, browser details, or location, and it cannot connect one click to another.
+- I receive a notification, through my own servers, with details of the request: your IP address, your browser and device type, your approximate location as estimated by Cloudflare from your IP address (such as city, region, postal code, and internet provider), the full link you opened, including anything after a "?", and where it leads. I use this only to see how my links are used and to spot abuse, and I do not sell or share it.
+
+Short links set no cookies and run no scripts in your browser, so there is nothing to accept or turn off. They run on Cloudflare, which processes each request under the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). The site a link leads to has its own privacy policy. Notifications are deleted from my notification servers within 7 days, and I delete them from my devices when I no longer need them.
 
 ## Issues, Discussions, and Pull Requests
 

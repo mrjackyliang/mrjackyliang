@@ -46,9 +46,7 @@ mrjackyliang/
 ├── tools/               — Root maintenance scripts (`link-nova.mjs`, `new-version.mjs`)
 ├── nova.config.json     — Nova project, profile README, workspace, and workflow configuration
 ├── package.json         — Root workspace manifest and orchestration scripts
-├── PRIVACY.md           — Privacy policy source
-├── SPONSOR_EXEMPT       — Exemption list for the sponsor-check workflow
-└── TERMS.md             — Terms of use source
+└── SPONSOR_EXEMPT       — Exemption list for the sponsor-check workflow
 ```
 
 ### Source Structure
@@ -56,6 +54,7 @@ mrjackyliang/
 `apps/website/` owns the static site and script library:
 
 - `scripts/` holds `categories.json` and one `<category>/<slug>/` directory per script, each containing `script.json` and versioned `<major>.<minor>.<patch>/` snapshot folders.
+- `src/content/` holds `privacy.md` and `terms.md`, the only copies of the privacy policy and terms of use, which `src/pages/privacy.astro` and `src/pages/terms.astro` render.
 - `src/content.config.ts` defines the Zod-validated `categories` and `scripts` Astro content collections.
 - `src/lib/` holds pure helper runners (`scripts.ts` for version sorting, file listing, and deterministic ZIP creation; `routes.ts` for static download route expansion; `site.ts` for `NovaIdentity`, base-path URLs, `robots.txt`, and `site.webmanifest`; `theme.ts` for color-theme selection; `consent.ts` for the CookieGate banner, consent-gated Google Analytics and Microsoft Clarity, and the footer privacy choices; `regex.ts` for shared validation patterns).
 - `src/pages/` holds Astro pages (`index.astro`, `404.astro`, `privacy.astro`, `terms.astro`, `scripts/index.astro`, `scripts/[category]/[slug]/index.astro`) and static endpoint routes (`robots.txt.ts`, `site.webmanifest.ts`, `scripts/[category]/[slug]/[version].zip.ts`, `scripts/[category]/[slug]/[version]/[...file].ts`).
@@ -217,7 +216,7 @@ apps/website/scripts/
 ### Ownership and Maintenance
 
 - **Nova-generated:** `CLAUDE.md`, `AGENTS.md`, `conventions/`, `.github/workflows/`, `.github/ISSUE_TEMPLATE/`, `.gitignore`, `.gitattributes`, `.editorconfig`, root and website `README.md`, `.env.sample` files, and `apps/website/CHANGELOG.md`.
-- **Edited directly:** `nova.config.json`, `apps/website/src/`, `apps/website/scripts/`, `apps/website/tests/`, `tools/`, `PRIVACY.md`, `TERMS.md`, `VISION.md`, and `PROJECT_RULES.md`.
+- **Edited directly:** `nova.config.json`, `apps/website/src/`, `apps/website/scripts/`, `apps/website/tests/`, `tools/`, `VISION.md`, and `PROJECT_RULES.md`.
 - **Build output:** `apps/website/build/`, `apps/website/.astro/`, `apps/website/coverage/`, and root `build/` are gitignored.
 
 ## Publishing and Deployment

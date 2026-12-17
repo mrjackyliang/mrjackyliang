@@ -1,5 +1,12 @@
 # mrjackyliang-app-website
 
+## 1.1.1 - 2026-12-17
+
+### UPDATED
+- PayPal donate links from liang.nyc/paypal to liang.casa/paypal across funding metadata, READMEs, and badges.
+- Privacy policy to cover liang.casa short links, including click analytics and 7-day notification retention.
+- Legal document source location, moving PRIVACY.md and TERMS.md into apps/website/src/content/.
+
 ## 1.1.0 - 2026-12-16
 
 ### UPDATED

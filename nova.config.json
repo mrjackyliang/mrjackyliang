@@ -202,7 +202,7 @@
     "license": "https://github.com/mrjackyliang/mrjackyliang/blob/HEAD/LICENSE",
     "fundSources": [
       "https://github.com/sponsors/mrjackyliang",
-      "https://liang.nyc/paypal"
+      "https://liang.casa/paypal"
     ],
     "privacyPolicy": "https://mrjackyliang.github.io/mrjackyliang/privacy/",
     "termsOfUse": "https://mrjackyliang.github.io/mrjackyliang/terms/"
@@ -482,7 +482,7 @@
             "label": "Donate",
             "logo": "paypal",
             "color": "003087",
-            "link": "https://liang.nyc/paypal"
+            "link": "https://liang.casa/paypal"
           }
         ]
       }
