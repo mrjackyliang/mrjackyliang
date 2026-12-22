@@ -1,5 +1,11 @@
 # mrjackyliang-app-website
 
+## 1.1.4 - 2026-12-22
+
+### UPDATED
+- Nova 0.70.0, which adds coverage reports to checks, stops running tests twice, and tightens generated GitHub workflows.
+- Privacy policy contact section, adding privacy@liang.casa for privacy questions and data requests.
+
 ## 1.1.3 - 2026-12-17
 
 ### UPDATED

@@ -1,7 +1,7 @@
 Privacy Policy
 ==============
 
-_Effective December 16, 2026_
+_Effective December 22, 2026_
 
 This policy covers the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, my short links at `liang.casa`, and their issue trackers. It explains what information is involved when you use them and who handles it.
 
@@ -51,4 +51,4 @@ I may update this policy as my projects change. The effective date at the top sh
 
 ## Contact
 
-For questions about this policy, open an issue in the relevant project's repository on GitHub.
+For privacy questions or requests, such as asking what information I hold about you or asking me to delete it, email [privacy@liang.casa](mailto:privacy@liang.casa). For other questions about a project, open an issue in that project's repository on GitHub. Please do not post personal information in a public issue.
