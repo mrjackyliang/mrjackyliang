@@ -12,6 +12,7 @@ import { Github } from 'simple-icons-astro';
 
 import messages from '../i18n/en.json';
 import { Runner as Consent } from '../lib/consent.js';
+import { Runner as CookieGatePolicy } from '../lib/cookie-gate-policy.js';
 import { Runner as Site } from '../lib/site.js';
 import '../styles/global.css';
 
@@ -44,6 +45,7 @@ const isScripts = currentPath.startsWith('/scripts');
 const githubUrl = identity.github ?? '';
 const themeStorageKey = `${identity.projectName ?? 'site'}-theme`;
 const themeSystemLabel = `${messages.theme.label}: ${messages.theme.system}`;
+const cookieGatePolicyJson = CookieGatePolicy.serializePayload(CookieGatePolicy.loadPrivacyPolicy());
 ---
 
 <!doctype html>
@@ -93,7 +95,8 @@ const themeSystemLabel = `${messages.theme.label}: ${messages.theme.system}`;
         // Blocked storage leaves the site on the system theme.
       }
     </script>
-    <script is:inline src={Consent.bannerScriptUrl()} data-banner-id={Consent['bannerId']} referrerpolicy="no-referrer" defer></script>
+    <script is:inline id={Consent['policyElementId']} type="application/json" set:html={cookieGatePolicyJson} />
+    <script is:inline src={Consent.bannerScriptUrl()} data-banner-id={Consent['bannerId']} data-policy-element={Consent['policyElementId']} referrerpolicy="no-referrer" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">{messages.accessibility.skipContent}</a>

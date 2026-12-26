@@ -1,4 +1,21 @@
 /**
+ * Shared - Cookie Gate Policy Payload.
+ *
+ * @since 1.2.0
+ */
+export type Shared_CookieGatePolicyPayload_Title = string;
+
+export type Shared_CookieGatePolicyPayload_Markdown = string;
+
+export type Shared_CookieGatePolicyPayload_LastUpdated = string;
+
+export type Shared_CookieGatePolicyPayload = {
+  title?: Shared_CookieGatePolicyPayload_Title;
+  markdown: Shared_CookieGatePolicyPayload_Markdown;
+  lastUpdated?: Shared_CookieGatePolicyPayload_LastUpdated;
+};
+
+/**
  * Shared - Script Location.
  *
  * @since 1.0.0

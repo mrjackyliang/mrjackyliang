@@ -1,5 +1,13 @@
 # mrjackyliang-app-website
 
+## 1.2.0 - 2026-12-26
+
+### UPDATED
+- Nova 0.70.2, adding NOVA_SKIP_LINK=1 support to link-nova.mjs and updating Nova conventions.
+
+### ADDED
+- Build-time CookieGate privacy policy payload embedded from src/content/privacy.md via data-policy-element, with hardened Markdown heading and effective-date parsing.
+
 ## 1.1.4 - 2026-12-22
 
 ### UPDATED

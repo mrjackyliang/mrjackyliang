@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import {
   describe,
   expect,
@@ -7,6 +9,12 @@ import {
 import { Runner } from '../../src/lib/consent.js';
 
 import type {
+  Tests_Lib_Consent_Banner_BannerTag,
+  Tests_Lib_Consent_Banner_BannerTagIndex,
+  Tests_Lib_Consent_Banner_LayoutSource,
+  Tests_Lib_Consent_Banner_PolicyTag,
+  Tests_Lib_Consent_Banner_PolicyTagIndex,
+  Tests_Lib_Consent_Banner_ScriptTags,
   Tests_Lib_Consent_Cleanup,
   Tests_Lib_Consent_CreateBrowser_Browser,
   Tests_Lib_Consent_CreateBrowser_CookieWrites,
@@ -154,6 +162,37 @@ describe('Banner', () => {
     expect(Runner['googleAnalyticsId']).toBe('G-4P0KHCMPS3');
 
     expect(Runner['clarityProjectId']).toBe('zjw8yxuvyg');
+
+    expect(Runner['policyElementId']).toBe('cookiegate-policy');
+
+    return;
+  });
+
+  it('wires the declarative policy element in layout.astro', () => {
+    const layoutSource: Tests_Lib_Consent_Banner_LayoutSource = readFileSync(new URL('../../src/layouts/layout.astro', import.meta.url), 'utf-8');
+    const scriptTags: Tests_Lib_Consent_Banner_ScriptTags = layoutSource.split('<script').slice(1).map((segment) => segment.split('>', 1)[0] ?? '');
+    const policyTagIndex: Tests_Lib_Consent_Banner_PolicyTagIndex = scriptTags.findIndex((tag) => tag.includes('type="application/json"'));
+    const bannerTagIndex: Tests_Lib_Consent_Banner_BannerTagIndex = scriptTags.findIndex((tag) => tag.includes('src={Consent.bannerScriptUrl()}'));
+    const policyTag: Tests_Lib_Consent_Banner_PolicyTag = scriptTags[policyTagIndex];
+    const bannerTag: Tests_Lib_Consent_Banner_BannerTag = scriptTags[bannerTagIndex];
+
+    expect(layoutSource).toContain('const cookieGatePolicyJson = CookieGatePolicy.serializePayload(CookieGatePolicy.loadPrivacyPolicy());');
+
+    expect(policyTag).toBeDefined();
+
+    expect(policyTag).toContain('id={Consent[\'policyElementId\']}');
+
+    expect(policyTag).toContain('set:html={cookieGatePolicyJson}');
+
+    expect(bannerTag).toBeDefined();
+
+    expect(bannerTag).toContain('data-banner-id={Consent[\'bannerId\']}');
+
+    expect(bannerTag).toContain('data-policy-element={Consent[\'policyElementId\']}');
+
+    expect(policyTagIndex).toBeLessThan(bannerTagIndex);
+
+    expect(layoutSource).not.toContain('privacy@liang.casa');
 
     return;
   });

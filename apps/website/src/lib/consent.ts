@@ -22,6 +22,7 @@ import type {
   Lib_Consent_Runner_InsertScript_Src,
   Lib_Consent_Runner_OpenPreferences_CookieGate,
   Lib_Consent_Runner_OpenPreferences_Returns,
+  Lib_Consent_Runner_PolicyElementId,
   Lib_Consent_Runner_StartClarity_Clarity,
   Lib_Consent_Runner_StartClarity_Existing,
   Lib_Consent_Runner_StartClarity_ProjectId,
@@ -87,6 +88,16 @@ export class Runner {
    * @since 1.1.0
    */
   public static readonly googleAnalyticsId: Lib_Consent_Runner_GoogleAnalyticsId = 'G-4P0KHCMPS3';
+
+  /**
+   * Lib - Consent - Policy Element ID.
+   *
+   * Links CookieGate's "data-policy-element" attribute to the inline JSON
+   * script that embeds "privacy.md" at build time.
+   *
+   * @since 1.2.0
+   */
+  public static readonly policyElementId: Lib_Consent_Runner_PolicyElementId = 'cookiegate-policy';
 
   /**
    * Lib - Consent - Banner Script URL.

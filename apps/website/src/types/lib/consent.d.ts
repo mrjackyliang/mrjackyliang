@@ -160,6 +160,13 @@ export type Lib_Consent_Runner_OpenPreferences_Returns = boolean;
 export type Lib_Consent_Runner_OpenPreferences_CookieGate = Lib_Consent_CookieGate | undefined;
 
 /**
+ * Lib - Consent - Policy Element ID.
+ *
+ * @since 1.2.0
+ */
+export type Lib_Consent_Runner_PolicyElementId = string;
+
+/**
  * Lib - Consent - Start Clarity.
  *
  * @since 1.1.0

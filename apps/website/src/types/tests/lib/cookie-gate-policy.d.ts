@@ -1,0 +1,142 @@
+import type { MockInstance } from 'vitest';
+
+import type { Shared_CookieGatePolicyPayload } from '../../shared.d.ts';
+
+/**
+ * Tests - Lib - Cookie Gate Policy - Build Payload.
+ *
+ * @since 1.2.0
+ */
+export type Tests_Lib_CookieGatePolicy_BuildPayload_FrontmatterResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_CrResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_AtxResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_SetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_DayFirstResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_BodyDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_LeapDayResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_CSharpResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_CSharpClosingResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_NbspAtxResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IndentedSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_OverIndentedSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_MixedTabSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_BlockquoteSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_ListSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_BreakSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_HtmlSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_InfoFenceResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_NbspFenceResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_ClosedFenceDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IndentedAtxResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IndentedFenceResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IndentedDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_MixedTabDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IneligibleSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_IndentedBodyResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_LongWhitespace = string;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_StartedAt = number;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_WhitespaceResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_AtxStartedAt = number;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_AtxBacktrackResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_FenceStartedAt = number;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_FenceBacktrackMatch = RegExpExecArray | null;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_FencedResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_InvalidDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_PlainResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_MultiLineCommentResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_SingleLineCommentResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_FencedCommentOpenerResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_AutolinkSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_InlineHtmlSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_DivBannerSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_CommentSetextResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_TrailingTrashDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_InvalidTimeDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_ValidPlainIsoDateResult = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_BuildPayload_ValidIsoDatetimeResult = Shared_CookieGatePolicyPayload;
+
+/**
+ * Tests - Lib - Cookie Gate Policy - Privacy Policy File.
+ *
+ * @since 1.2.0
+ */
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_RawMarkdown = string;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_Payload = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_ExpectedTitle = string;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_ParsedDate = Date;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_OriginalCwd = string;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_RepoRoot = string;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_CwdSpy = MockInstance<() => string>;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_RootPayload = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_DecoyDir = string;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_DecoyPayload = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_LoaderSource = string;
+
+/**
+ * Tests - Lib - Cookie Gate Policy - Serialize Payload.
+ *
+ * @since 1.2.0
+ */
+export type Tests_Lib_CookieGatePolicy_SerializePayload_Payload = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_SerializePayload_Serialized = string;
+
+export type Tests_Lib_CookieGatePolicy_SerializePayload_Parsed = Shared_CookieGatePolicyPayload;
+
+export type Tests_Lib_CookieGatePolicy_SerializePayload_Loaded = Shared_CookieGatePolicyPayload;

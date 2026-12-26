@@ -8,6 +8,23 @@ import type {
 } from '../../lib/consent.d.ts';
 
 /**
+ * Tests - Lib - Consent - Banner.
+ *
+ * @since 1.2.0
+ */
+export type Tests_Lib_Consent_Banner_LayoutSource = string;
+
+export type Tests_Lib_Consent_Banner_ScriptTags = string[];
+
+export type Tests_Lib_Consent_Banner_PolicyTagIndex = number;
+
+export type Tests_Lib_Consent_Banner_BannerTagIndex = number;
+
+export type Tests_Lib_Consent_Banner_PolicyTag = string | undefined;
+
+export type Tests_Lib_Consent_Banner_BannerTag = string | undefined;
+
+/**
  * Tests - Lib - Consent - Create Browser.
  *
  * @since 1.1.0
