@@ -110,6 +110,8 @@ describe('Privacy policy file', () => {
 
     expect(payload['lastUpdated']).toMatch(LIB_REGEX_CALENDAR_DATE);
 
+    expect(payload['lastUpdated']).toBe('2026-12-29');
+
     if (payload['lastUpdated'] !== undefined) {
       const parsedDate: Tests_Lib_CookieGatePolicy_PrivacyPolicyFile_ParsedDate = new Date(`${payload['lastUpdated']}T00:00:00.000Z`);
 
@@ -121,6 +123,20 @@ describe('Privacy policy file', () => {
     expect(payload['markdown']).toContain('privacy@liang.casa');
 
     expect(payload['markdown']).toContain('## Cookie Choices');
+
+    expect(payload['markdown']).not.toContain('is used only to improve the documentation');
+
+    expect(payload['markdown']).toContain('Microsoft Clarity and Microsoft Advertising');
+
+    expect(payload['markdown']).toContain('independent controller');
+
+    expect(payload['markdown']).toContain('site optimization, fraud and security purposes, and advertising');
+
+    expect(payload['markdown']).toContain('records the default for your region');
+
+    expect(payload['markdown']).toContain('localStorage');
+
+    expect(payload['markdown']).toContain('policy_version');
 
     expect(rawMarkdown).toContain(payload['markdown']);
 

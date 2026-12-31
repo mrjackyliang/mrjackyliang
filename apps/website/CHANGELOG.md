@@ -1,5 +1,10 @@
 # mrjackyliang-app-website
 
+## 1.2.1 - 2026-12-31
+
+### UPDATED
+- Privacy policy to clarify Microsoft Clarity and Microsoft Advertising disclosures and CookieGate consent-record details, effective December 29, 2026.
+
 ## 1.2.0 - 2026-12-26
 
 ### UPDATED

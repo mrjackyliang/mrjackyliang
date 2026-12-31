@@ -1,7 +1,7 @@
 Privacy Policy
 ==============
 
-_Effective December 22, 2026_
+_Effective December 29, 2026_
 
 This policy covers the personal open-source projects that Jacky Liang ("I", "me", "my") publishes individually under the [mrjackyliang](https://github.com/mrjackyliang) GitHub account, their documentation sites, my short links at `liang.casa`, and their issue trackers. It explains what information is involved when you use them and who handles it.
 
@@ -17,7 +17,7 @@ Some projects connect to third-party services that you choose to use with them, 
 
 The documentation sites are hosted on GitHub Pages. GitHub may record technical details of each visit, such as your IP address, under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-The documentation sites, including the main scripts site (`mrjackyliang.github.io/mrjackyliang/`), use Google Analytics and Microsoft Clarity to understand how the pages are visited, such as which pages are read, roughly where visitors come from, and how visitors scroll and click, including heatmaps and session recordings. This information is used only to improve the documentation. Google handles it under the [Google Privacy Policy](https://policies.google.com/privacy) and Microsoft under the [Microsoft Privacy Statement](https://www.microsoft.com/privacy/privacystatement).
+The documentation sites, including the main scripts site (`mrjackyliang.github.io/mrjackyliang/`), use Google Analytics and Microsoft Clarity to understand how the pages are visited, such as which pages are read, roughly where visitors come from, and how visitors scroll and click, including heatmaps and session recordings. I use this information to improve the documentation, and Google handles Google Analytics data under the [Google Privacy Policy](https://policies.google.com/privacy). For Microsoft Clarity, I partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with the documentation sites through behavioral metrics, heatmaps, and session replay, using first-party and third-party cookies and other tracking technologies; Microsoft acts as an independent controller and may also use this information for site optimization, fraud and security purposes, and advertising under the [Microsoft Privacy Statement](https://www.microsoft.com/privacy/privacystatement).
 
 ## Cookie Choices
 
@@ -26,7 +26,7 @@ When you first visit a documentation site, a cookie window asks about Google Ana
 - If you visit from the European Union (including its outermost regions), Iceland, Liechtenstein, Norway, the United Kingdom (including Guernsey, Jersey, the Isle of Man, and Gibraltar), Switzerland, Quebec, California, or Pennsylvania, both start off and do not load until you allow them. Visitors from the European Union, Iceland, Liechtenstein, Norway, and the United Kingdom also see a Reject all button.
 - Everywhere else, including when your location cannot be determined, both start on from the first page you view, and you can turn them off at any time with Customize.
 
-Your choice is stored in your browser for 180 days, and you can change it at any time with Your Privacy Choices at the bottom of every page. Each time a choice is saved, a record of it is kept for up to 3 years to show which choices were made: the choices, when and how they were made, and the country or region it came from, but not your IP address. Browser Global Privacy Control signals are not applied automatically; use the cookie window to turn tracking off.
+Your choice is stored in your browser for 180 days, and you can change it at any time with Your Privacy Choices at the bottom of every page. When you save a choice, or when the cookie window records the default for your region, CookieGate stores a random browser ID in your browser's `localStorage` and keeps a record for up to 3 years to show which choice was made: your choices, when and how they were made, the policy version (`policy_version`), and your country or region. The record does not include your IP address, email address, browser details, or the pages you visited. Browser Global Privacy Control signals are not applied automatically; use the cookie window to turn tracking off.
 
 ## Short Links
 
